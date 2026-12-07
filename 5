@@ -1,0 +1,88 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure declaration
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *last = NULL;
+
+// Insert at the end
+void insertEnd(int value)
+{
+    struct Node *newNode;
+
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    if (newNode == NULL)
+    {
+        printf("Memory allocation failed!\n");
+        return;
+    }
+
+    newNode->data = value;
+
+    if (last == NULL)
+    {
+        last = newNode;
+        last->next = last;
+    }
+    else
+    {
+        newNode->next = last->next;
+        last->next = newNode;
+        last = newNode;
+    }
+
+    printf("Bus stop inserted successfully!\n");
+}
+
+// Delete from the front
+void deleteFront()
+{
+    struct Node *temp;
+
+    if (last == NULL)
+    {
+        printf("List is empty!\n");
+        return;
+    }
+
+    temp = last->next;
+
+    if (last == temp)
+    {
+        last = NULL;
+    }
+    else
+    {
+        last->next = temp->next;
+    }
+
+    printf("Deleted bus stop: %d\n", temp->data);
+
+    free(temp);
+}
+
+// Delete a specific bus stop
+void deleteKey(int key)
+{
+    struct Node *current, *previous;
+
+    if (last == NULL)
+    {
+        printf("List is empty!\n");
+        return;
+    }
+
+    current = last->next;
+    previous = last;
+
+    do
+    {
+        if (current->data == key)
+        {
+            if
