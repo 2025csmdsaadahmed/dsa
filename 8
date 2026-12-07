@@ -1,0 +1,109 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+#define max_size 5
+
+int stack[max_size], top = -1;
+
+void push();
+void pop();
+void display();
+
+int main()
+{
+    int choice;
+
+    while (1)
+    {
+        printf("\n----- Browser History -----\n");
+        printf("1. Visit a new webpage (Push)\n");
+        printf("2. Press Back (Pop)\n");
+        printf("3. Display History\n");
+        printf("4. Exit\n");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                push();
+                break;
+
+            case 2:
+                pop();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                exit(0);
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+
+    return 0;
+}
+
+// Insert an element into the stack
+void push()
+{
+    int id;
+
+    if (top == max_size - 1)
+    {
+        printf("Stack Overflow! History is full\n");
+    }
+    else
+    {
+        printf("Enter webpage ID: ");
+        scanf("%d", &id);
+
+        top = top + 1;
+        stack[top] = id;
+
+        printf("Webpage %d added to history\n", id);
+    }
+}
+
+// Delete an element from the stack
+void pop()
+{
+    int id;
+
+    if (top == -1)
+    {
+        printf("Stack Underflow! History is empty\n");
+    }
+    else
+    {
+        id = stack[top];
+        top = top - 1;
+
+        printf("Webpage %d removed from history\n", id);
+    }
+}
+
+// Display stack elements
+void display()
+{
+    int i;
+
+    if (top == -1)
+    {
+        printf("History is Empty\n");
+    }
+    else
+    {
+        printf("\nCurrent Browser History:\n");
+
+        for (i = top; i >= 0; i--)
+        {
+            printf("%d\n", stack[i]);
+        }
+    }
+}
