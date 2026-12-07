@@ -1,0 +1,233 @@
+#include <stdio.h>
+#include <ctype.h>
+
+void infixtopostfix(char in[50]);
+int precedence(char operator);
+int isOperator(char ch);
+
+int main()
+{
+    char infix[50];
+
+    printf("Enter the expression: ");
+    scanf("%49s", infix);
+
+    infixtopostfix(infix);
+
+    return 0;
+}
+
+// Check whether character is an operator
+int isOperator(char ch)
+{
+    switch (ch)
+    {
+        case '+':
+        case '-':
+        case '*':
+        case '/':
+        case '^':
+            return 1;
+
+        default:
+            return 0;
+    }
+}
+
+// Return operator precedence
+int precedence(char operator)
+{
+    switch (operator)
+    {
+        case '+':
+        case '-':
+            return 1;
+
+        case '*':
+        case '/':
+            return 2;
+
+        case '^':
+            return 3;
+
+        default:
+            return -1;
+    }
+}
+
+// Convert infix to postfix
+void infixtopostfix(char in[50])
+{
+    char stack[50], postfix[50];
+    int top = -1, i, j;
+
+    for (i = 0, j = 0; in[i] != '\0'; i++)
+    {
+        if (isalnum((unsigned char)in[i]))
+        {
+            postfix[j++] = in[i];
+        }
+        else if (in[i] == '(')
+        {
+            stack[++top] = in[i];
+        }
+        else if (in[i] == ')')
+        {
+            while (top > -1 && stack[top] != '(')
+            {
+                postfix[j++] = stack[top--];
+            }
+
+            if (top == -1)
+            {
+                printf("Invalid expression\n");
+                return;
+            }
+
+            top--;
+        }
+        else if (isOperator(in[i]))
+        {
+            while (top > -1 &&
+                   stack[top] != '(' &&
+                   precedence(stack[top]) >= precedence(in[i]))
+            {
+                postfix[j++] = stack[top--];
+            }
+
+            stack[++top] = in[i];
+        }
+        else
+        {
+            printf("Invalid character\n");
+            return;
+        }
+    }
+
+    while (top > -1)
+    {
+        if (stack[top] == '(')
+        {
+            printf("Invalid expression\n");
+            return;
+        }
+
+        postfix[j++] = stack[top--];
+    }
+
+    postfix[j] = '\0';
+
+    printf("The corresponding postfix expression is: %s\n", postfix);
+}
+
+
+
+
+
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+#define MAX_SIZE 100
+
+int stack[MAX_SIZE], top;
+
+void push(int val)
+{
+    if (top == MAX_SIZE - 1)
+    {
+        printf("Error: Stack overflow\n");
+        exit(1);
+    }
+
+    top++;
+    stack[top] = val;
+}
+
+int pop()
+{
+    if (top == -1)
+    {
+        printf("Error: Invalid expression\n");
+        exit(1);
+    }
+
+    return stack[top--];
+}
+
+int evaluatePostfix(char expr[])
+{
+    top = -1;
+    int result;
+
+    for (int i = 0; expr[i] != '\0'; i++)
+    {
+        if (isdigit((unsigned char)expr[i]))
+        {
+            push(expr[i] - '0');
+        }
+        else
+        {
+            int val2 = pop();
+            int val1 = pop();
+
+            switch (expr[i])
+            {
+                case '+':
+                    result = val1 + val2;
+                    break;
+
+                case '-':
+                    result = val1 - val2;
+                    break;
+
+                case '*':
+                    result = val1 * val2;
+                    break;
+
+                case '/':
+                    if (val2 == 0)
+                    {
+                        printf("Error: Division by zero\n");
+                        exit(1);
+                    }
+
+                    result = val1 / val2;
+                    break;
+
+                default:
+                    printf("Invalid operator\n");
+                    exit(1);
+            }
+
+            push(result);
+        }
+    }
+
+    result = pop();
+
+    if (top != -1)
+    {
+        printf("Error: Invalid expression\n");
+        exit(1);
+    }
+
+    return result;
+}
+
+int main()
+{
+    char expression[50];
+
+    printf("Enter the postfix expression:\n");
+    scanf("%49s", expression);
+
+    int result = evaluatePostfix(expression);
+
+    printf("Evaluated Result: %d\n", result);
+
+    return 0;
+}
